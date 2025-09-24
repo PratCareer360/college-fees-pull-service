@@ -1,0 +1,29 @@
+version: "3.3"
+services:
+  colleges:
+    build: 
+      context: "../"
+      dockerfile: "./deploy/Dockerfile.colleges"
+    image: "colleges:${TAG}"
+    #container_name: backend
+    volumes:
+      - ../:/home/ubuntu/main/cnext-college
+    restart: always
+    command: sh -c "cd /home/ubuntu/main/cnext && python3 manage.py collectstatic --noinput"
+    ports:
+      - "8081"
+    env_file:
+      - ../.env
+    networks:
+      - deploy_default
+    depends_on:
+      - celery_colleges
+  celery_colleges:
+    image: celery
+    container_name: celery_colleges
+    restart: always
+networks:
+  deploy_default:
+    external:
+      name: deploy_default
+  
