@@ -20,6 +20,6 @@ nohup celery -A cnext_backend worker \
 
 
 
-nohup celery -A cnext_backend flower --port=5555 > flower.log 2>&1 &
+nohup celery -A cnext_backend flower --port=5556 > flower.log 2>&1 &
 
 tail -f /var/log/celery/fees_processor.log /var/log/celery/fees_flower.log
