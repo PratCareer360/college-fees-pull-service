@@ -21,8 +21,6 @@ RUN chmod +x /app/deploy/run.bash
 # Expose port for Flower monitoring (optional)
 EXPOSE 5556
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD celery -A cnext_backend inspect ping -d fees_processor@$HOSTNAME || exit 1
+
 
 ENTRYPOINT ["bash", "./deploy/run.bash"]
