@@ -8,3 +8,4 @@ class CollegeAdmin(admin.ModelAdmin):
 
 admin.site.register(College,CollegeAdmin)
 admin.site.register(CollegeCourse)
+
